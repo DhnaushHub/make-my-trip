@@ -1,0 +1,6 @@
+$kind: http-request
+id: 991bded4-e66e-41af-b594-0ef7ec372e92
+name: "[DELETE] /{id}"
+url: localhost:8083/api/process-templates/
+method: DELETE
+order: 6000

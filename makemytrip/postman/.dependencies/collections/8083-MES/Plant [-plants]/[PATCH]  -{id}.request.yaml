@@ -1,0 +1,15 @@
+$kind: http-request
+id: 6caacbc0-a367-4f16-9ebe-bf463c697512
+name: "[PATCH]  /{id}"
+url: localhost:8083/api/plants/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\":\"patchedPlant\",\r
+
+    \    \"address\":\"patchedAddress\"\r
+
+    }"
+order: 3000

@@ -1,0 +1,8 @@
+id: 7ac07e98-6a46-4e5a-8c00-899ed9a8b8a9
+name: Localhost8083
+values:
+  - key: BASE_URL
+    value: ""
+    type: default
+    enabled: true
+color: null

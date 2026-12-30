@@ -1,0 +1,29 @@
+$kind: http-request
+id: 632db006-650d-4faa-a95b-5cdd5a905730
+name: "[POST ALL] /save-all"
+url: localhost:8083/api/departments/save-all
+method: POST
+body:
+  type: json
+  content: "[\r
+
+    \    {\r
+
+    \        \"name\" : \"deptAll1\"\r
+
+    \    },\r
+
+    \    {\r
+
+    \        \"name\" : \"deptAll2\"\r
+
+    \    },\r
+
+    \    {\r
+
+    \        \"name\" : \"deptAll3\"\r
+
+    \    }\r
+
+    ]"
+order: 5000

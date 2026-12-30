@@ -1,0 +1,8 @@
+$kind: collection
+name: MakemyTrip API
+description: |-
+  API collection for the MakemyTrip Spring Boot application.
+  Covers user authentication (login & signup) and the root health-check endpoint.
+variables:
+  - key: baseUrl
+    value: 'http://localhost:8080'

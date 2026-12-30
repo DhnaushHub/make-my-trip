@@ -1,0 +1,96 @@
+$kind: http-request
+id: d503d846-015d-47a5-9410-f07f6b117655
+description: Gets the current interior climate settings for the connected car. Users must have the remote access feature enabled in their Performance Motors account or the action will not be authorized. If the car is off, the system will return the climate settings used in the last session.
+url: "{{url}}/interior/climate"
+method: GET
+headers:
+  - key: x-mock-response-name
+    value: Climate Settings Retrieved
+    description: This tells the mock server which response to return when multiple example responses are present. This is a Postman-only feature and not applicable to the live API.
+  - key: Accept
+    value: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Repsonse contains climate details", function () {
+          pm.expect(res).to.have.a.property("fanspeed");
+      });
+
+      pm.test("Climate settings response matches expected JSON schema", function () {
+          var schema = {
+              "properties": {
+                  "fanspeed": { "type": "number" },
+                  "ac": { "type": "boolean" },
+                  "temp": { "type": "string" },
+                  "recirc": { "type": "boolean" },
+                  "aim": { "type": "array" },
+                  "seats":{"type":"string"}
+              }
+          };
+          pm.expect(res).to.have.jsonSchema(schema);
+      });
+
+      const template = `
+      <style type="text/css">
+
+      #knob1 {
+        top: 70px;
+        left: 70px;
+      }
+      #knob2 {
+        top: 70px;
+        left: 240px;
+      }
+
+      </style>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js" ></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-Knob/1.2.13/jquery.knob.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+      <script>
+      let dial1 = new Knob({
+         size: "xlarge", 
+         type: "Oscar", 
+         lowVal: -20, 
+         highVal: 50, 
+         value: 15, 
+         sensitivity: 3, 
+         lblTxtColor: "blue", 
+         id: "knob1"
+      });
+
+      let dial2 = new Knob({
+         size: "xlarge", 
+         type: "LittlePhatty", 
+         lowVal: 0, 
+         highVal: 100, 
+         value: 75, 
+         sensitivity: 1,  
+         lblTxtColor: "black",
+         id: "knob2"
+      });
+
+      dial1.getValue(); 
+      dial2.setValue(20); 
+
+      //the main event
+
+      </script>
+      <body>
+        <div class="knob" id="knob1"></div>
+        <div class="knob" id="knob2"></div>
+        <div id="knobValue">
+        </div>
+      </body>
+
+
+      `
+      pm.visualizer.set(template, { res });
+    language: text/javascript
+examples: ./.resources/Get Climate Settings.resources/examples
+order: 1000

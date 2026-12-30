@@ -1,0 +1,17 @@
+$kind: http-request
+id: 9327496d-6d72-4b49-a186-dc6a90f63145
+name: /production-orders
+url: localhost:8083/api/production-orders
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"routing\":{\r
+
+    \        \"id\":357\r
+
+    \    }\r
+
+    }"
+order: 1000

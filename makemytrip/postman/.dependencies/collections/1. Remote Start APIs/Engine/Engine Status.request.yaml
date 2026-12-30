@@ -1,0 +1,13 @@
+$kind: http-request
+id: b4878b6e-aade-4077-938e-79096ead534f
+description: Gets the engine status of the connected car. Users must have the remote access feature enabled in their Performance Motors account to access these indicators, but they do not all need to be in a satisfactory state like on the Remote Start requst.
+url: "{{url}}/engine/status"
+method: GET
+headers:
+  - key: x-mock-response-name
+    value: Engine Status Retrieved
+    description: This tells the mock server which response to return when multiple example responses are present. This is a Postman-only feature and not applicable to the live API.
+  - key: Accept
+    value: application/json
+examples: ./.resources/Engine Status.resources/examples
+order: 2000

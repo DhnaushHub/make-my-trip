@@ -1,0 +1,15 @@
+$kind: http-request
+id: 874c443c-db63-49be-9a69-b3ea4a7102ce
+name: "[PATCH]  /{id}"
+url: localhost:8083/api/production-orders/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"totalQuantity\" : 5,\r
+
+    \    \"workOrder\" : 3\r
+
+    }"
+order: 3000

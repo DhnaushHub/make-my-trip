@@ -1,0 +1,5 @@
+/* Display & body fonts loaded via Google Fonts in index.html (Manrope & DM Sans) */
+:root {
+  --font-display-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+}

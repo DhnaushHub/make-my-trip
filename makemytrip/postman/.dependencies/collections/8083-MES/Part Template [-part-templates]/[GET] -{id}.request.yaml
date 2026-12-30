@@ -1,0 +1,6 @@
+$kind: http-request
+id: d693ab8b-83f7-4296-b84d-c3d2f4821a50
+name: "[GET] /{id}"
+url: localhost:8083/api/part-templates/
+method: GET
+order: 2000

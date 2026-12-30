@@ -1,0 +1,22 @@
+$kind: http-example
+id: e263c208-4e8f-45ba-9c74-d568c0c9dbe4
+name: Action disabled by user.
+request:
+  url: "{{url}}/engine/start"
+  method: GET
+  headers:
+    - key: x-mock-response-name
+      value: ut in Duis adipisicing pariatur
+      description: This tells the mock server which response to return when multiple example responses are present. This is a Postman-only feature and not applicable to the live API.
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "This user has disabled the remote start action in their PM account settings."
+      }
+order: 2000

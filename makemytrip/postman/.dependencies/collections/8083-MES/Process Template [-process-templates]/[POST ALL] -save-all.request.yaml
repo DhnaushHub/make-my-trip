@@ -1,0 +1,53 @@
+$kind: http-request
+id: 7467e95d-7ca6-404f-ad58-4b73a9f88eea
+name: "[POST ALL] /save-all"
+url: localhost:8083/api/process-templates/save-all
+method: POST
+body:
+  type: json
+  content: "[\r
+
+    \    { \r
+
+    \        \"processLink\":[\r
+
+    \            {\r
+
+    \                \"routingNumber\": 500001\r
+
+    \            }\r
+
+    \        ]\r
+
+    \    },\r
+
+    \    { \r
+
+    \        \"processLink\":[\r
+
+    \            {\r
+
+    \                \"routingNumber\": 500002\r
+
+    \            }\r
+
+    \        ]\r
+
+    \    },\r
+
+    \    { \r
+
+    \        \"processLink\":[\r
+
+    \            {\r
+
+    \                \"routingNumber\": 500003\r
+
+    \            }\r
+
+    \        ]\r
+
+    \    }\r
+
+    ]"
+order: 5000

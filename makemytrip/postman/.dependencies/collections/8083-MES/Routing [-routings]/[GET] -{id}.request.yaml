@@ -1,0 +1,6 @@
+$kind: http-request
+id: d26d74f7-cf5c-468f-b3f3-b28c03c63b3c
+name: "[GET] /{id}"
+url: localhost:8083/api/plants/
+method: GET
+order: 2000

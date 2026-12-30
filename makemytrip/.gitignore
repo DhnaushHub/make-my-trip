@@ -1,0 +1,7 @@
+.env
+.env.local
+*.log
+target/
+maketour/node_modules/
+maketour/dist/
+.DS_Store

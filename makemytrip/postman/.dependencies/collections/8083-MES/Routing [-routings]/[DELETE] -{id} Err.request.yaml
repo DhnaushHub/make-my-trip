@@ -1,0 +1,6 @@
+$kind: http-request
+id: ab354d2a-68ce-4d01-8640-5fd81a86d533
+name: "[DELETE] /{id} Err"
+url: localhost:8083/api/routings/70
+method: DELETE
+order: 6000

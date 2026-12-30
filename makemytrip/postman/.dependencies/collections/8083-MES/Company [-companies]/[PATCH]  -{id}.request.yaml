@@ -1,0 +1,23 @@
+$kind: http-request
+id: 99c1a461-cb42-45ce-824b-48c708572ef9
+name: "[PATCH]  /{id}"
+url: localhost:8083/api/process-templates/6
+method: PATCH
+body:
+  type: json
+  content: "{ \r
+
+    \    \"processLink\": [\r
+
+    \        {\r
+
+    \            \"id\":7,\r
+
+    \            \"routingNumber\":12345\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+order: 3000

@@ -1,0 +1,5 @@
+$kind: http-request
+id: 5ffde0d0-0e12-4e55-9f2c-38d5b79045b8
+url: localhost:8083/api/plants
+method: GET
+order: 1000

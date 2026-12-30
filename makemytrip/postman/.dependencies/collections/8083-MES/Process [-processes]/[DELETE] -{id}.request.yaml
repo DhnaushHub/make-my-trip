@@ -1,0 +1,6 @@
+$kind: http-request
+id: d8043de9-f1b4-4f3a-b583-df28c28a5cb4
+name: "[DELETE] /{id}"
+url: localhost:8083/api/departments/
+method: DELETE
+order: 6000

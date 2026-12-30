@@ -1,0 +1,6 @@
+$kind: http-request
+id: 317bee9e-3154-4fb6-a837-aee0dd2d89d8
+name: "[GET] /{id}"
+url: localhost:8083/api/departments/
+method: GET
+order: 2000

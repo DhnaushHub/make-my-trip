@@ -1,0 +1,29 @@
+$kind: http-example
+id: b29d5b2b-9382-4c8b-9dc4-7e3bedee582e
+request:
+  url: "{{url}}/interior/climate"
+  method: GET
+  headers:
+    - key: x-mock-response-name
+      value: ut in Duis adipisicing pariatur
+      description: This tells the mock server which response to return when multiple example responses are present. This is a Postman-only feature and not applicable to the live API.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ac": true,
+        "aim": [
+          "head",
+          "feet"
+        ],
+        "fanspeed": 4,
+        "recirc": true,
+        "seats": "cool",
+        "temp": "low"
+      }
+order: 1000

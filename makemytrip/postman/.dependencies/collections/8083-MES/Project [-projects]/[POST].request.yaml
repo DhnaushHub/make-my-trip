@@ -1,0 +1,14 @@
+$kind: http-request
+id: cbdb2d40-9d4d-4f88-a417-a6515ad8007e
+url: localhost:8083/api/processes
+method: POST
+body:
+  type: json
+  content: "{ \r
+
+    \    \"name\" : \"process1\",\r
+
+    \    \"notes\": \"notes1\"\r
+
+    }"
+order: 4000

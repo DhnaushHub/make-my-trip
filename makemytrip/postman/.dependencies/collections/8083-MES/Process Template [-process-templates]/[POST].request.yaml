@@ -1,0 +1,8 @@
+$kind: http-request
+id: 5558328b-216c-4ad5-b915-6b71b354ed36
+url: localhost:8083/api/roles
+method: POST
+body:
+  type: json
+  content: "{ \r\n    \"name\" : \"EMLOYEE\"\r\n}"
+order: 4000

@@ -1,0 +1,5 @@
+$kind: http-request
+id: 8edee6c6-79af-4d4b-864f-0600df4d4b89
+url: localhost:8083/api/departments
+method: GET
+order: 1000

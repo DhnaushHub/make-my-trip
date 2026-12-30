@@ -1,0 +1,6 @@
+$kind: http-request
+id: a60c1a42-023e-4830-a01a-e5bf11e8cd4f
+name: "[GET] /{id}"
+url: localhost:8083/api/process-templates/
+method: GET
+order: 2000

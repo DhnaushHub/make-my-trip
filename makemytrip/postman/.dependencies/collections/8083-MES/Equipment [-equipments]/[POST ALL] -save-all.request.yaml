@@ -1,0 +1,35 @@
+$kind: http-request
+id: 5b643029-f705-4a88-a6cd-f7f69ab92c42
+name: "[POST ALL] /save-all"
+url: localhost:8083/api/equipments/save-all
+method: POST
+body:
+  type: json
+  content: "[\r
+
+    \    {\r
+
+    \        \"name\" : \"equipAll1\",\r
+
+    \        \"code\" : \"12314\"\r
+
+    \    },\r
+
+    \    {\r
+
+    \        \"name\" : \"equipAll2\",\r
+
+    \        \"code\" : \"557665\"\r
+
+    \    },\r
+
+    \    {\r
+
+    \        \"name\" : \"equipAll3\",\r
+
+    \        \"code\" : \"899121\"\r
+
+    \    }\r
+
+    ]"
+order: 5000

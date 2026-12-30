@@ -1,0 +1,13 @@
+$kind: http-request
+id: b08a5fe4-649e-4459-817c-457494e8483e
+name: "[PATCH]  /{id}"
+url: localhost:8083/api/item-templates/59
+method: PATCH
+body:
+  type: json
+  content: "{ \r
+
+    \    \"title\" : \"patchedItemTemplate\"\r
+
+    }"
+order: 3000

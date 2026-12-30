@@ -1,0 +1,6 @@
+$kind: http-request
+id: e558f6cb-ae0f-4799-adfc-8e220d17b70f
+name: /routings/not-done + {processId}
+url: localhost:8083/api/routings/not-done/241
+method: GET
+order: 1000

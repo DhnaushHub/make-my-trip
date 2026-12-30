@@ -1,0 +1,37 @@
+# Use this workspace to collaborate
+workspace:
+  id: e72c89b6-ac9a-411e-8458-4190c1c800e3
+
+dependencies:
+  collections:
+    19095643-ddbafd0a-0820-46e4-ac4b-f5f73b65e481:
+      name: 8083/MES
+      path: ../postman/.dependencies/collections/8083-MES
+    23521555-a8861470-598c-4955-ad0e-799569d6cd63:
+      name: Strapi API
+      path: ../postman/.dependencies/collections/Strapi API
+    41365246-129161f4-38a8-43ba-b67b-e163cb46a94b:
+      name: 1. Remote Start APIs
+      path: ../postman/.dependencies/collections/1. Remote Start APIs
+      pins:
+        - 41365246-6bc287f7-7f0d-4c9a-9146-f981e62ec93b
+        - 41365246-b356977a-c840-4785-9183-462de3c5cb47
+  environments:
+    26424398-372d7ea1-1fb6-4b6b-a287-ff8893a71918:
+      name: "[[[localhost:8083]]"
+      path: ../postman/.dependencies/environments/[[[localhost-8083]].environment.yaml
+    24845219-7ac07e98-6a46-4e5a-8c00-899ed9a8b8a9:
+      name: Localhost8083
+      path: ../postman/.dependencies/environments/Localhost8083.environment.yaml
+    41365246-6bc287f7-7f0d-4c9a-9146-f981e62ec93b:
+      name: Remote Start
+      path: ../postman/.dependencies/environments/Remote Start.environment.yaml
+    41365246-b356977a-c840-4785-9183-462de3c5cb47:
+      name: Vehicle Management
+      path: ../postman/.dependencies/environments/Vehicle Management.environment.yaml
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

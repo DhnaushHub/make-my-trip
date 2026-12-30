@@ -1,0 +1,9 @@
+$kind: http-request
+id: c2bc6bc4-575f-4533-bfcd-a9eaa6394848
+name: /initiates + {projectId}
+url: localhost:8000/api/initiate/67/68
+method: PATCH
+body:
+  type: json
+  content: ""
+order: 1000

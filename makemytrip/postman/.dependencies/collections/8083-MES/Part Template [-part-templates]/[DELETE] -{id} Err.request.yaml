@@ -1,0 +1,6 @@
+$kind: http-request
+id: 3c50d609-1c0a-4202-8ef9-75ac6902eecf
+name: "[DELETE] /{id} Err"
+url: localhost:8083/api/part-templates/
+method: DELETE
+order: 6000

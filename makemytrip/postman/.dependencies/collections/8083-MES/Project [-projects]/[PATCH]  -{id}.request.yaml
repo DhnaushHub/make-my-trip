@@ -1,0 +1,15 @@
+$kind: http-request
+id: 51392628-be72-4fb2-9bf1-3115f78aea6f
+name: "[PATCH]  /{id}"
+url: localhost:8083/api/processes/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\":\"patchedProcess\",\r
+
+    \    \"notes\":\"patchedNote\"\r
+
+    }"
+order: 3000

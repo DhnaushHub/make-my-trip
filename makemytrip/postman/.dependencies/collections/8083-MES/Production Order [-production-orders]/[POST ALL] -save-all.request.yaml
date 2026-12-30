@@ -1,0 +1,29 @@
+$kind: http-request
+id: 1618f2f8-988b-466e-a123-af3c8d7bb33d
+name: "[POST ALL] /save-all"
+url: localhost:8083/api/roles/save-all
+method: POST
+body:
+  type: json
+  content: "[\r
+
+    \    { \r
+
+    \        \"role\" : \"EMPLOYEE\"\r
+
+    \    },\r
+
+    \    { \r
+
+    \        \"role\" : \"GUEST\"\r
+
+    \    },\r
+
+    \    { \r
+
+    \        \"role\" : \"MIDDLE_MANAGER\"\r
+
+    \    }\r
+
+    ]"
+order: 5000

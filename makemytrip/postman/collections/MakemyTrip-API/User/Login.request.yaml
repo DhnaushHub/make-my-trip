@@ -1,0 +1,54 @@
+$kind: http-request
+name: Login
+method: POST
+url: '{{baseUrl}}/user/login'
+description: Authenticates a user with email and password. Returns the User object on success (200) or 401 on failure.
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "dhanush@makemytrip.com",
+      "password": "password123"
+    }
+tests: |-
+  pm.test("Status 200 - Login successful", function () {
+      pm.response.to.have.status(200);
+  });
+
+  pm.test("Response is JSON", function () {
+      pm.response.to.be.json;
+  });
+
+  pm.test("Response has id", function () {
+      var json = pm.response.json();
+      pm.expect(json).to.have.property("id");
+  });
+
+  pm.test("Response has email", function () {
+      var json = pm.response.json();
+      pm.expect(json).to.have.property("email");
+  });
+
+  pm.test("Response has name", function () {
+      var json = pm.response.json();
+      pm.expect(json).to.have.property("name");
+  });
+
+  pm.test("Response has phone", function () {
+      var json = pm.response.json();
+      pm.expect(json).to.have.property("phone");
+  });
+
+  pm.test("Response has roll", function () {
+      var json = pm.response.json();
+      pm.expect(json).to.have.property("roll");
+  });
+
+  pm.test("Password is not exposed in response", function () {
+      var json = pm.response.json();
+      pm.expect(json).to.not.have.property("password");
+  });

@@ -1,0 +1,8 @@
+id: 6bc287f7-7f0d-4c9a-9146-f981e62ec93b
+name: Remote Start
+values:
+  - key: url
+    value: https://032ec2b8-5431-42e1-8425-c8a03c7c4334.mock.pstmn.io
+    type: text
+    enabled: true
+color: null

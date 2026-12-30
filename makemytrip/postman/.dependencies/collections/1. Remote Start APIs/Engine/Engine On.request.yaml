@@ -1,0 +1,13 @@
+$kind: http-request
+id: 180057b1-3576-4a22-8e3a-772386b4db88
+description: Successful execution will turn the engine on. Users must have the remote access feature enabled in their Performance Motors account and all maintence indicators in a satisfactory state or the action will not be authorized.
+url: "{{url}}/engine/start"
+method: GET
+headers:
+  - key: x-mock-response-name
+    value: Engine Turned On
+    description: This tells the mock server which response to return when multiple example responses are present. This is a Postman-only feature and not applicable to the live API.
+  - key: Accept
+    value: application/json
+examples: ./.resources/Engine On.resources/examples
+order: 1000

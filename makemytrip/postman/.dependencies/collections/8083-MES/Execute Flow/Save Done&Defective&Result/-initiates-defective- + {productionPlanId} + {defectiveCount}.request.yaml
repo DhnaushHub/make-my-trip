@@ -1,0 +1,6 @@
+$kind: http-request
+id: c6705c75-22ac-412d-977e-63775c27916c
+name: /initiates/defective/ + {productionPlanId} + {defectiveCount}
+url: localhost:8083/api/initiates/defective/1351/10
+method: PATCH
+order: 2000

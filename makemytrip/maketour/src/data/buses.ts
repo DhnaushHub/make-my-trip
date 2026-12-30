@@ -1,0 +1,48 @@
+import { Bus } from '../types';
+
+export const BUSES_DATA: Bus[] = [
+  {
+    id: 'bus-scenic-101',
+    operatorName: 'MakeMyTrip Coach',
+    source: 'New Delhi',
+    destination: 'Jaipur',
+    departureTime: '07:00',
+    arrivalTime: '12:20',
+    busType: 'AC Recliner Lounge',
+    price: 890,
+    availableSeats: 18,
+  },
+  {
+    id: 'bus-konkan-204',
+    operatorName: 'Konkan Night Cruiser',
+    source: 'Mumbai',
+    destination: 'Goa',
+    departureTime: '21:30',
+    arrivalTime: '07:15',
+    busType: 'AC Sleeper Suite',
+    price: 1450,
+    availableSeats: 14,
+  },
+  {
+    id: 'bus-nilgiri-308',
+    operatorName: 'Western Ghats Electric Coach',
+    source: 'Bengaluru',
+    destination: 'Coorg',
+    departureTime: '06:30',
+    arrivalTime: '11:45',
+    busType: 'EV Panoramic Seater',
+    price: 760,
+    availableSeats: 22,
+  },
+  {
+    id: 'bus-munnar-411',
+    operatorName: 'Cardamom Hills Express',
+    source: 'Kochi',
+    destination: 'Munnar',
+    departureTime: '08:15',
+    arrivalTime: '12:10',
+    busType: 'AC Executive Coach',
+    price: 680,
+    availableSeats: 16,
+  },
+];

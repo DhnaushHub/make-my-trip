@@ -1,0 +1,5 @@
+$kind: http-request
+id: 489e8eab-2366-4688-9d87-1d6aadf062eb
+url: localhost:8083/api/production-orders
+method: GET
+order: 1000

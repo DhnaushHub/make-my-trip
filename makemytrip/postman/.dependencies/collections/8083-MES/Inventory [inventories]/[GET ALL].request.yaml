@@ -1,0 +1,5 @@
+$kind: http-request
+id: fbac48eb-8d3d-4e9e-ab61-4734698096ce
+url: localhost:8083/api/inventories
+method: GET
+order: 1000

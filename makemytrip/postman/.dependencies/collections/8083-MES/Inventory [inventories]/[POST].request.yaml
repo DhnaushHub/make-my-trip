@@ -1,0 +1,8 @@
+$kind: http-request
+id: 4fa4254e-6eef-4610-9360-f941f31530f0
+url: localhost:8083api/api/inventories
+method: POST
+body:
+  type: json
+  content: "{ \r\n    \"name\" : \"EMLOYEE\"\r\n}"
+order: 4000

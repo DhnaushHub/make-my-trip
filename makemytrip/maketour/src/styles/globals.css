@@ -1,0 +1,723 @@
+@import './tokens.css';
+@import './typography.css';
+@import './animations.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  overscroll-behavior-y: none;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+  width: 100%;
+  min-height: 100%;
+  background: var(--page-background);
+  color: var(--cloud);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+  position: relative;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html, body {
+    touch-action: pan-y;
+  }
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--coral);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mist);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  padding: 12px 16px;
+  color: var(--ink);
+  background: var(--cloud);
+  border-radius: 12px;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.shell {
+  width: var(--page);
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding: clamp(64px, 8vw, 112px) 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+.section-heading .display {
+  max-width: 680px;
+  margin-top: 14px;
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+}
+
+.section-heading p {
+  max-width: 390px;
+  margin: 0;
+  color: var(--silver);
+  font-size: 16px;
+}
+
+/* Interactive Buttons */
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--cloud);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform var(--transition-snappy), background var(--transition-snappy), border-color var(--transition-snappy), box-shadow var(--transition-snappy);
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--mist);
+  box-shadow: 0 10px 28px rgba(138, 216, 230, 0.25);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button-quiet {
+  border-color: var(--line);
+  background: var(--button-quiet-background);
+  color: var(--cloud);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 24px rgba(32, 67, 72, 0.08);
+}
+
+.button-quiet:hover:not(:disabled) {
+  border-color: var(--mist);
+  background: rgba(138, 216, 230, 0.24);
+}
+
+.button-coral {
+  background: linear-gradient(135deg, var(--coral), #ff7649);
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(244, 78, 43, 0.28);
+}
+
+.button-coral:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--coral-hover), #ff8960);
+  box-shadow: 0 14px 36px rgba(244, 78, 43, 0.44);
+}
+
+.icon-button {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--control-background);
+  color: var(--cloud);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icon-button:hover {
+  border-color: var(--coral);
+  color: var(--accent-text);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(244, 78, 43, 0.22);
+}
+
+/* Signature Glass & Unique Ticket Cards (GPU-friendly translucent fill without costly per-card backdrop blur) */
+.glass-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel-background);
+  box-shadow: var(--panel-shadow);
+  contain: layout style;
+}
+
+.unique-ticket-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel-background);
+  box-shadow: var(--panel-shadow);
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+  overflow: hidden;
+  contain: layout style;
+}
+
+.unique-ticket-card:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(244, 78, 43, 0.55);
+  box-shadow: 0 22px 48px rgba(20, 48, 56, 0.18), 0 0 24px rgba(244, 78, 43, 0.12);
+}
+
+.ticket-perforation {
+  position: relative;
+  border-left: 1.5px dashed rgba(138, 216, 230, 0.3);
+}
+
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content: '';
+  position: absolute;
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1px solid rgba(138, 216, 230, 0.2);
+}
+
+.ticket-perforation::before {
+  top: -26px;
+}
+
+.ticket-perforation::after {
+  bottom: -26px;
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mist);
+  box-shadow: 0 0 12px var(--mist);
+}
+
+.pill-dot.live {
+  background: var(--mint);
+  box-shadow: 0 0 12px var(--mint);
+}
+
+.pill-dot.coral {
+  background: var(--coral);
+  box-shadow: 0 0 12px var(--coral);
+}
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  color: var(--silver);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--field-border);
+  border-radius: 12px;
+  background: var(--field-background);
+  color: var(--cloud);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: rgba(35, 83, 91, 0.4);
+}
+
+.field textarea {
+  min-height: 96px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(244, 78, 43, 0.18);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--field-placeholder);
+}
+
+.field select option {
+  background: var(--night);
+  color: var(--cloud);
+}
+
+.password-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field-wrap input {
+  padding-right: 46px;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--silver);
+  cursor: pointer;
+}
+
+.password-toggle-btn:hover {
+  background: var(--accent-soft);
+  color: var(--cloud);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--cloud);
+}
+
+.status-badge--confirmed,
+.status-badge--completed {
+  background: rgba(95, 227, 176, 0.16);
+  border-color: rgba(13, 122, 88, 0.35);
+  color: var(--mint-text);
+}
+
+.status-badge--pending,
+.status-badge--requested {
+  background: rgba(255, 201, 120, 0.2);
+  border-color: rgba(154, 79, 0, 0.35);
+  color: var(--amber-text);
+}
+
+.status-badge--cancelled,
+.status-badge--failed {
+  background: var(--danger-soft);
+  border-color: rgba(244, 78, 43, 0.38);
+  color: var(--danger-text);
+}
+
+.leaflet-container img,
+.leaflet-container .leaflet-tile {
+  max-width: none;
+}
+
+.footer-link {
+  color: var(--silver);
+  font-size: 14px;
+  width: fit-content;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent-text);
+  transform: translateX(2px);
+}
+
+.ticket-card-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.4fr) minmax(190px, 0.6fr);
+  gap: 18px;
+  padding: 22px 24px;
+  align-items: center;
+}
+
+.ticket-card-grid .ticket-perforation {
+  padding-left: 20px;
+}
+
+.media-feature-card {
+  display: grid;
+  grid-template-columns: minmax(210px, 320px) minmax(0, 1fr);
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.back-to-top-btn {
+  position: fixed;
+  left: 20px;
+  bottom: 24px;
+  z-index: 34;
+  box-shadow: var(--panel-shadow);
+}
+
+.toast-region {
+  position: fixed;
+  right: 20px;
+  top: 90px;
+  z-index: 10050;
+  display: grid;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-region > * {
+  pointer-events: auto;
+}
+
+.search-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+  min-width: 0;
+}
+
+.search-form-actions .search-submit-btn {
+  min-height: 48px;
+  min-width: 168px;
+  white-space: nowrap;
+}
+
+.search-form-actions .search-gps-btn {
+  min-height: 48px;
+  padding: 0 18px;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .search-form-actions {
+    justify-content: stretch;
+  }
+  .search-form-actions .search-submit-btn {
+    flex: 1 1 170px;
+    min-width: 0;
+  }
+  .search-form-actions .search-gps-btn {
+    flex: 0 1 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    padding-bottom: 24px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .app-footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+  }
+  .back-to-top-btn {
+    left: 14px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+  .toast-region {
+    top: 76px;
+    right: 12px;
+    left: 12px;
+    bottom: auto;
+    justify-items: end;
+  }
+  .ticket-card-grid {
+    grid-template-columns: 1fr;
+    padding: 18px 16px;
+    gap: 14px;
+  }
+  .ticket-card-grid .ticket-perforation {
+    padding-left: 0;
+    justify-items: stretch !important;
+    text-align: left !important;
+  }
+  .media-feature-card {
+    grid-template-columns: 1fr;
+  }
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+  }
+  .ticket-perforation {
+    border-left: 0;
+    border-top: 1.5px dashed rgba(138, 216, 230, 0.3);
+    padding-top: 14px;
+  }
+  .ticket-perforation::before,
+  .ticket-perforation::after {
+    display: none;
+  }
+  .button {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+  .icon-button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Tablet Styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .shell {
+    padding: 0 24px;
+  }
+  .section {
+    padding: clamp(48px, 6vw, 80px) 0;
+  }
+  .section-heading {
+    gap: 20px;
+  }
+  .section-heading .display {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+  }
+  .button {
+    min-height: 46px;
+    padding: 0 20px;
+  }
+}
+
+/* Mobile Styles (Small phones) */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+  body {
+    overflow-x: hidden;
+  }
+  .shell {
+    padding: 0 16px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .section {
+    padding: clamp(40px, 8vw, 64px) 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .section-heading {
+    gap: 12px;
+    width: 100%;
+  }
+  .section-heading .display {
+    font-size: clamp(1.5rem, 6vw, 2.2rem);
+  }
+  .section-heading p {
+    font-size: 14px;
+  }
+  .button {
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+  .icon-button {
+    width: 38px;
+    height: 38px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .field label {
+    font-size: 12px;
+  }
+}
+
+/* Large Desktop Styles */
+@media (min-width: 1440px) {
+  .shell {
+    max-width: 1400px;
+  }
+  .section {
+    padding: clamp(80px, 6vw, 120px) 0;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .button,
+  .icon-button {
+    min-height: 44px;
+  }
+  .button:hover:not(:disabled),
+  .button-quiet:hover:not(:disabled),
+  .button-coral:hover:not(:disabled),
+  .icon-button:hover {
+    transform: none;
+  }
+  .button:active:not(:disabled),
+  .button-quiet:active:not(:disabled),
+  .button-coral:active:not(:disabled),
+  .icon-button:active {
+    transform: scale(0.96);
+  }
+  .unique-ticket-card:hover {
+    transform: none;
+  }
+  .unique-ticket-card:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Landscape mobile optimizations */
+@media (max-width: 768px) and (orientation: landscape) {
+  .section {
+    padding: clamp(32px, 4vw, 48px) 0;
+  }
+  .section-heading {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .glass-panel,
+  .unique-ticket-card {
+    border-width: 0.5px;
+  }
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(35, 83, 91, 0.2);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(35, 83, 91, 0.4);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: rgba(35, 83, 91, 0.5);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(35, 83, 91, 0.2) transparent;
+}

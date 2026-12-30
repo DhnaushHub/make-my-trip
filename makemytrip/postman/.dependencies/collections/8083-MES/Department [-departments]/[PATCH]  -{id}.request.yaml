@@ -1,0 +1,13 @@
+$kind: http-request
+id: b97352d9-833a-480d-9dfa-4f69ab425100
+name: "[PATCH]  /{id}"
+url: localhost:8083/api/departments/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\":\"patchedDept\"\r
+
+    }"
+order: 3000

@@ -1,0 +1,6 @@
+$kind: http-request
+id: b3b28ea3-5635-4350-8502-316e1301f834
+name: "[GET] /{id}"
+url: localhost:8083/api/inventories/
+method: GET
+order: 2000

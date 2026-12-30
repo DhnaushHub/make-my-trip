@@ -1,0 +1,42 @@
+$kind: http-request
+id: 6d2f28c4-e9ba-41c3-ab1d-d2683a59d473
+description: Sets the climate controls for the connected car. Users must have the remote access feature enabled in their Performance Motors account or the action will not be authorized. If the car is on, the settings will be applied immediately. If the car is off, the settings will be saved and used in the next session.
+url: "{{url}}/interior/climate"
+method: POST
+headers:
+  - key: x-mock-response-name
+    value: Success
+    description: This tells the mock server which response to return when multiple example responses are present. This is a Postman-only feature and not applicable to the live API.
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ac": true,
+      "aim": [
+        "head",
+        "feet"
+      ],
+      "fanspeed": 4,
+      "recirc": true,
+      "seats": "cool",
+      "temp": "low"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Repsonse contains message", function () {
+          pm.expect(res).to.have.a.property("message");
+      });
+    language: text/javascript
+examples: ./.resources/Set Climate.resources/examples
+order: 2000

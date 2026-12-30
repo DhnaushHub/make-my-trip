@@ -1,0 +1,9 @@
+$kind: http-request
+id: c20e3639-a10b-4da5-a5f9-799104ab25ba
+name: /initiates/done + {productionPlanId} + {completedCount}
+url: localhost:8083/api/initiates/done/1351/15
+method: PATCH
+body:
+  type: json
+  content: ""
+order: 1000

@@ -1,0 +1,8 @@
+$kind: http-request
+id: 357354c0-5ea8-491e-89aa-725ffc83ed0a
+url: localhost:8083/api/departments
+method: POST
+body:
+  type: json
+  content: "{ \r\n    \"name\" : \"dept1\"\r\n}"
+order: 4000

@@ -1,0 +1,24 @@
+$kind: http-request
+name: Login - Invalid Credentials
+method: POST
+url: '{{baseUrl}}/user/login'
+description: Negative test — sends wrong credentials to verify the server returns 401 Unauthorized. Maps to POST /user/login in UserController.java.
+order: 1001
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "wrong@makemytrip.com",
+      "password": "wrongpassword"
+    }
+tests: |-
+  pm.test("Status 401 - Unauthorized for wrong credentials", function () {
+      pm.response.to.have.status(401);
+  });
+
+  pm.test("Response body is empty (no user data leaked)", function () {
+      pm.expect(pm.response.text()).to.be.empty;
+  });

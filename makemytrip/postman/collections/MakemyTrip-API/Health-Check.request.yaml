@@ -1,0 +1,18 @@
+$kind: http-request
+name: Health Check
+method: GET
+url: '{{baseUrl}}/'
+description: Root endpoint — returns a greeting string to verify the server is running. Maps to GET / in rootcontroller.java.
+order: 1000
+tests: |-
+  pm.test("Status 200 - Server is running", function () {
+      pm.response.to.have.status(200);
+  });
+
+  pm.test("Response body is not empty", function () {
+      pm.expect(pm.response.text()).to.not.be.empty;
+  });
+
+  pm.test("Response contains welcome message", function () {
+      pm.expect(pm.response.text()).to.include("Welcome");
+  });

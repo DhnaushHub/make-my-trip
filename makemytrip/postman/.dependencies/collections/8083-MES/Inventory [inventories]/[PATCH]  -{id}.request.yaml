@@ -1,0 +1,15 @@
+$kind: http-request
+id: e945bfbb-f9c9-4fcc-9b1e-842ff9880c27
+name: "[PATCH]  /{id}"
+url: localhost:8083/api/inventories
+method: PATCH
+body:
+  type: json
+  content: "{ \r
+
+    \    \"quantity\" : 1000,\r
+
+    \    \"productionStatus\" : \"UNDONE\"\r
+
+    }"
+order: 3000

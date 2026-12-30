@@ -1,0 +1,5 @@
+$kind: collection
+id: edb64836-8ca8-477a-819f-e2e40c9b2dd1
+name: Interior/Climate
+description: This folder contains all the APIs that control the interior and climate controls remotely.
+order: 2000

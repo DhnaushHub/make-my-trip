@@ -1,0 +1,13 @@
+$kind: http-request
+id: 0cc7fe27-0a22-44a5-a2a0-02619cbfd8ff
+name: "[PATCH]  /{id}"
+url: localhost:8083/api/part-templates/
+method: PATCH
+body:
+  type: json
+  content: "{ \r
+
+    \    \"name\" : \"patchedPartTemplate\"\r
+
+    }"
+order: 3000

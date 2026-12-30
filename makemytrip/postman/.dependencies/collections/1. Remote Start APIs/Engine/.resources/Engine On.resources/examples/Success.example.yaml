@@ -1,0 +1,21 @@
+$kind: http-example
+id: 8c9afee0-b7f1-45cb-b66c-8a7b637cf9c0
+request:
+  url: "{{url}}/engine/start"
+  method: GET
+  headers:
+    - key: x-mock-response-name
+      value: ut in Duis adipisicing pariatur
+      description: This tells the mock server which response to return when multiple example responses are present. This is a Postman-only feature and not applicable to the live API.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Engine started"
+      }
+order: 1000

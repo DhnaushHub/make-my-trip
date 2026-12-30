@@ -1,0 +1,8 @@
+id: b356977a-c840-4785-9183-462de3c5cb47
+name: Vehicle Management
+values:
+  - key: url
+    value: https://94026c93-5e7a-496a-8660-4d5e5c6fb22f.mock.pstmn.io
+    type: text
+    enabled: true
+color: null

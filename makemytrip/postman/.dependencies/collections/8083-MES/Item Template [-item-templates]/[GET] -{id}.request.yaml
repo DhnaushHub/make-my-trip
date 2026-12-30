@@ -1,0 +1,6 @@
+$kind: http-request
+id: dc1e93a4-2d03-4514-bce3-5dfcefb16c81
+name: "[GET] /{id}"
+url: localhost:8083/api/item-templates/
+method: GET
+order: 2000

@@ -1,0 +1,13 @@
+$kind: http-request
+id: 5411dc90-d781-4db2-9a48-380b0a5ada6c
+name: "[PATCH]  /{id}"
+url: localhost:8083/api/roles/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"roles\":\"MIDDLE_MANAGER\"\r
+
+    }"
+order: 3000

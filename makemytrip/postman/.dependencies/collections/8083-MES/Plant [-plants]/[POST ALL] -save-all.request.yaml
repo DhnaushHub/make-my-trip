@@ -1,0 +1,35 @@
+$kind: http-request
+id: c93e736f-8916-4f43-992b-4ac36cae3835
+name: "[POST ALL] /save-all"
+url: localhost:8083/api/plants/save-all
+method: POST
+body:
+  type: json
+  content: "[\r
+
+    \    { \r
+
+    \        \"name\" : \"plantAll1\",\r
+
+    \        \"address\" : \"gasan-dong\"\r
+
+    \    },\r
+
+    \    {\r
+
+    \        \"name\" : \"plantAll2\",\r
+
+    \        \"address\" : \"nonhyun-dong\"\r
+
+    \    },\r
+
+    \    { \r
+
+    \    \"name\" : \"plantAll3\",\r
+
+    \    \"address\" : \"ban-po-dong\"\r
+
+    \    }\r
+
+    ]"
+order: 5000

@@ -1,0 +1,6 @@
+$kind: http-request
+id: 843ca2c5-4569-4fa4-b7af-730f780518c3
+name: "[DELETE] /{id}"
+url: localhost:8083/api/roles/
+method: DELETE
+order: 6000

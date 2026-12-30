@@ -1,0 +1,35 @@
+$kind: http-request
+id: 66c7eb4b-f492-463d-92e5-73571c872a98
+name: "[POST ALL] /save-all"
+url: localhost:8083/api/production-results/save-all
+method: POST
+body:
+  type: json
+  content: "[\r
+
+    \    { \r
+
+    \        \"quantity\" : 12,\r
+
+    \        \"productionStatus\" : \"DONE\"\r
+
+    \    },\r
+
+    \    { \r
+
+    \        \"quantity\" : 4,\r
+
+    \        \"productionStatus\" : \"UNDONE\"\r
+
+    \    },\r
+
+    \    { \r
+
+    \        \"quantity\" : 56,\r
+
+    \        \"productionStatus\" : \"DEFECT\"\r
+
+    \    }\r
+
+    ]"
+order: 5000

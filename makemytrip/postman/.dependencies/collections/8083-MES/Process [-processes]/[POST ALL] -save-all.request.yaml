@@ -1,0 +1,35 @@
+$kind: http-request
+id: 76c4c560-ce3d-449e-96b1-8785b9d16ca1
+name: "[POST ALL] /save-all"
+url: localhost:8083/api/departments/save-all
+method: POST
+body:
+  type: json
+  content: "[\r
+
+    \    { \r
+
+    \        \"name\" : \"processAll1\",\r
+
+    \        \"notes\": \"notesAll1\"\r
+
+    \    },\r
+
+    \    { \r
+
+    \        \"name\" : \"processAll2\",\r
+
+    \        \"notes\": \"notesAll2\"\r
+
+    \    },\r
+
+    \    { \r
+
+    \        \"name\" : \"processAll3\",\r
+
+    \        \"notes\": \"notesAll3\"\r
+
+    \    }\r
+
+    ]"
+order: 5000
